@@ -1,0 +1,37 @@
+name: Veille du catalogue
+
+# Compare la version du catalogue publiée avec celle de la source (BuildCores OpenDB).
+# Si la source a changé, ouvre un ticket : la mise à jour reste manuelle (import, export, relecture).
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparer les versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          publie=$(jq -r '.source.commit' apps/web/public/data/manifest.json)
+          source=$(gh api repos/buildcores/buildcores-open-db/commits/main --jq .sha)
+          echo "publié : $publie"
+          echo "source : $source"
+          if [ "$publie" = "$source" ]; then exit 0; fi
+          existant=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "Catalogue : nouvelle version de la source in:title" --json number --jq 'length')
+          if [ "$existant" != "0" ]; then echo "ticket déjà ouvert"; exit 0; fi
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Catalogue : nouvelle version de la source" \
+            --body "BuildCores OpenDB a changé depuis l'import publié.
+
+          - Version publiée : \`$publie\`
+          - Version de la source : \`$source\`
+
+          Pour mettre à jour : \`npm run catalogue:import\`, \`npm run data:export -w @pcb/web\`, relire les changements, puis commit des fichiers de \`apps/web/public/data\`. Rien n'est modifié automatiquement."

@@ -20,7 +20,7 @@ export default function Page() {
         <ThemeToggle />
       </header>
 
-      <main className={`glass ${styles.card}`}>
+      <main id="contenu" tabIndex={-1} className={`glass ${styles.card}`}>
         <h1>Mentions légales et licences</h1>
         <p className={styles.lead}>
           {BRAND} est un projet personnel, non commercial. Cette page dit qui le publie, ce qu’il utilise et sous quelles licences.

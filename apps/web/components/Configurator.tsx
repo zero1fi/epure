@@ -111,7 +111,7 @@ export function Configurator() {
         {restored && <CatalogPanel key={category} category={category} />}
       </section>
 
-      <main className={`glass ${styles.center}`}>
+      <main id="contenu" tabIndex={-1} className={`glass ${styles.center}`}>
         <Stage build={build} report={report} />
       </main>
 

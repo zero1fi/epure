@@ -1,5 +1,10 @@
 {
-  "generatedAt": "2026-12-06T14:38:06.026Z",
+  "generatedAt": "2026-12-06T15:01:10.253Z",
+  "source": {
+    "name": "BuildCores OpenDB",
+    "repository": "buildcores/buildcores-open-db",
+    "commit": "67aff50c41c87c80f523179cd06c944f45d2a7db"
+  },
   "counts": {
     "cpu": 771,
     "motherboard": 3487,

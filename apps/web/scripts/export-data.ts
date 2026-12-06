@@ -32,8 +32,23 @@ if (example) writeFileSync(path.join(out, 'example.json'), JSON.stringify(exampl
 const benchmarks = path.join(root, '.data/benchmarks/official.json');
 if (existsSync(benchmarks)) copyFileSync(benchmarks, path.join(out, 'benchmarks.json'));
 
+// The licence of the published data travels with it: the export clears the folder first.
+writeFileSync(path.join(out, 'LICENCE.txt'), `Ces fichiers sont une conversion du catalogue BuildCores OpenDB
+(https://github.com/buildcores/buildcores-open-db), licence CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), avec des valeurs complétées
+d'après les pages des fabricants. Usage non commercial uniquement, attribution
+obligatoire, partage dans les mêmes conditions. Les données ont été converties et filtrées,
+non vérifiées une à une.
+
+benchmarks.json : Open GPU Benchmarks (https://opengpubenchmarks.com), licence CC BY 4.0.
+`);
+
+// The upstream commit the catalogue was imported from, read from the source links of the products.
+const sourceCommit = products.flatMap((p) => p.sources.map((s) => /\/blob\/([0-9a-f]{40})\//.exec(s.url)?.[1] ?? [])).find(Boolean);
+
 writeFileSync(path.join(out, 'manifest.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
+  source: { name: 'BuildCores OpenDB', repository: 'buildcores/buildcores-open-db', commit: sourceCommit },
   counts,
   benchmarks: existsSync(benchmarks),
 }, null, 2));

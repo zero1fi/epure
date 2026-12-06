@@ -143,3 +143,8 @@ option { background: var(--solid); color: var(--text); }
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle .sun, :root[data-theme='dark'] .theme-toggle .moon { display: none; }
 :root[data-theme='dark'] .theme-toggle .sun { display: block; }
+
+/* Keyboard users can jump past the header. Visible only while focused. */
+.skip { position: fixed; top: 10px; left: 10px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--text); color: var(--on-text); font-weight: 700; text-decoration: none; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+main:focus { outline: none; }

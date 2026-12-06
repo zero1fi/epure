@@ -142,7 +142,7 @@ export function Landing({ example }: { example: Example | undefined }) {
         </div>
       </header>
 
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <div className={styles.journey}>
           <div ref={stage} className={styles.stage} data-slot>
             <div className={styles.canvas}>
