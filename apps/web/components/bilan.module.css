@@ -1,0 +1,38 @@
+.bilan {
+  width: min(820px, calc(100% - 24px)); max-height: 90dvh; padding: 24px; color: var(--text);
+  background: var(--pop); border: 1px solid var(--glass-edge); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.bilan::backdrop { background: rgba(10, 11, 30, 0.45); backdrop-filter: blur(8px); }
+.bilan header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.bilan h2 { margin: 0; font: 780 30px/1.1 var(--display); letter-spacing: -0.025em; }
+.bilan header p { margin: 6px 0 0; font-weight: 700; color: var(--muted); }
+.bilan header p[data-status='compatible'] { color: var(--ok); }
+.bilan header p[data-status='attention'] { color: var(--warn); }
+.bilan header p[data-status='incompatible'] { color: var(--bad); }
+.bilan header button { flex: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); }
+
+.total { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; margin: 20px 0 14px; padding: 18px 20px; border-radius: 18px; background: var(--text); color: var(--on-text); }
+.total strong { font: 800 clamp(30px, 6vw, 46px)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.total small { grid-column: 1 / -1; opacity: 0.75; font-size: 12px; }
+
+.parts { list-style: none; margin: 0; padding: 0; }
+.parts li { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.parts li > div:first-child { display: grid; gap: 1px; }
+.parts span { font-size: 11.5px; color: var(--muted); }
+.parts strong { font-size: 13.5px; line-height: 1.35; }
+.shops a { margin-right: 10px; color: var(--accent); font-weight: 700; }
+
+.performance { margin-top: 28px; }
+.performance h3 { margin: 0 0 10px; font: 750 20px/1.2 var(--display); }
+.scroll { overflow-x: auto; }
+.performance table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.performance th { text-align: left; font-size: 11px; color: var(--muted); padding: 6px 10px 6px 0; }
+.performance td { padding: 8px 10px 8px 0; border-top: 1px solid var(--line); }
+.performance td strong { font: 750 17px var(--display); }
+.note { margin: 10px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--muted); font-size: 12.5px; }
+.credit { margin: 10px 0 0; font-size: 11px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .bilan { padding: 16px; }
+  .parts li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

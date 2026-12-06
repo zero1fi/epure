@@ -1,0 +1,49 @@
+.viewer { position: relative; width: 100%; height: 100%; min-height: 360px; overflow: hidden; touch-action: none; }
+.viewer:fullscreen { background: var(--bg); }
+.viewer button, .menu summary {
+  padding: 6px 12px; border: 1px solid var(--glass-edge); border-radius: 99px; font-size: 12px; font-weight: 700;
+  background: var(--glass-strong); color: var(--text); white-space: nowrap; box-shadow: 0 4px 12px -6px rgba(30, 34, 80, 0.3);
+}
+.viewer button:hover:not(:disabled), .menu summary:hover { border-color: var(--accent); }
+.viewer button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--on-text); }
+.viewer button:disabled { opacity: 0.4; cursor: default; }
+
+.fidelity { position: absolute; top: 10px; left: 16px; right: 16px; margin: 0; font-size: 11.5px; text-align: center; color: var(--muted); pointer-events: none; }
+.fidelity strong { display: block; color: var(--text); font: 750 14px var(--display); }
+
+.views, .tools { position: absolute; left: 10px; right: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; pointer-events: none; }
+.views > *, .tools > * { pointer-events: auto; }
+.views { top: 52px; }
+.tools { bottom: 12px; }
+
+.menu { position: relative; }
+.menu summary { display: block; cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { border-color: var(--accent); }
+.menu > div {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 2;
+  display: grid; gap: 10px; min-width: 220px; padding: 12px 14px;
+  background: var(--pop); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); font-size: 12.5px;
+}
+.menu label { display: flex; align-items: center; justify-content: flex-start; gap: 8px; white-space: nowrap; }
+.menu input[type='range'] { flex: 1; accent-color: var(--accent); }
+.menu input[type='color'] { width: 38px; height: 24px; padding: 0; background: none; border: 0; }
+.menu small { color: var(--muted); }
+
+.info, .notes {
+  position: absolute; z-index: 1; max-width: min(300px, calc(100% - 24px)); font-size: 11.5px; color: var(--muted);
+  background: var(--pop); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.info { left: 12px; bottom: 96px; display: grid; gap: 2px; padding: 10px 14px; }
+.info strong { color: var(--text); font-size: 12.5px; }
+.notes { right: 10px; top: 124px; padding: 5px 12px; }
+.notes summary { cursor: pointer; }
+.notes ul { margin: 8px 0 2px; padding-left: 16px; }
+
+@media (max-width: 700px) {
+  .views, .tools { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  .tools { flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .notes { top: 94px; }
+  /* Menus open over the toolbar as a whole, so they never leave the screen. */
+  .menu { position: static; }
+}

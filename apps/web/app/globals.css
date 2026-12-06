@@ -1,0 +1,145 @@
+/* « Prisme » : verre givré clair posé sur trois halos (corail, outremer, menthe). */
+:root {
+  color-scheme: light;
+  --bg: #e9ebf5;
+  --text: #15162e;
+  --muted: #51556f;
+  --line: rgba(35, 40, 90, 0.11);
+  --line-strong: rgba(35, 40, 90, 0.24);
+  --accent: #2a45dc;
+  --accent-soft: rgba(42, 69, 220, 0.1);
+  --coral: #ff6b45;
+  --mint: #35d6b4;
+  --ok: #08754d;
+  --warn: #855700;
+  --bad: #c11f3a;
+  --on-text: #fff;
+  --solid: #fff;
+  --surface: rgba(255, 255, 255, 0.55);
+  --surface-2: rgba(255, 255, 255, 0.72);
+  --pop: rgba(255, 255, 255, 0.95);
+  --sheen: rgba(255, 255, 255, 0.9);
+  --halo-coral: rgba(255, 128, 92, 0.46);
+  --halo-blue: rgba(92, 120, 255, 0.42);
+  --halo-mint: rgba(63, 214, 180, 0.42);
+  --halo-violet: rgba(180, 140, 255, 0.28);
+  --stage-light: transparent;
+  --hero-ink: linear-gradient(100deg, #e4502c, #2a45dc 60%, #0c8f78);
+  --glass: rgba(255, 255, 255, 0.52);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --shadow: 0 1px 2px rgba(30, 34, 80, 0.05), 0 18px 48px -18px rgba(30, 34, 80, 0.22);
+  --blur: blur(26px) saturate(170%);
+  --radius: 22px;
+  --display: 'Bricolage Grotesque Variable', 'Manrope Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Same glass, seen at night. Chosen with the theme button, never imposed. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0c18;
+  --text: #eef0fc;
+  --muted: #a4a9c6;
+  --line: rgba(190, 200, 255, 0.12);
+  --line-strong: rgba(190, 200, 255, 0.26);
+  --accent: #93a2ff;
+  --accent-soft: rgba(147, 162, 255, 0.18);
+  --ok: #4ee0a4;
+  --warn: #f5c451;
+  --bad: #ff7186;
+  --on-text: #11122a;
+  --solid: #1b1d33;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --pop: rgba(26, 28, 50, 0.96);
+  --sheen: rgba(255, 255, 255, 0.07);
+  --halo-coral: rgba(255, 105, 70, 0.22);
+  --halo-blue: rgba(80, 100, 255, 0.3);
+  --halo-mint: rgba(35, 200, 170, 0.18);
+  --halo-violet: rgba(150, 100, 255, 0.2);
+  --stage-light: rgba(150, 168, 255, 0.34);
+  --hero-ink: linear-gradient(100deg, #ff9276, #93a2ff 60%, #4fe0c2);
+  --glass: rgba(30, 33, 62, 0.5);
+  --glass-strong: rgba(48, 52, 90, 0.82);
+  --glass-edge: rgba(190, 200, 255, 0.14);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+* { box-sizing: border-box; }
+/* Thin, tinted scrollbars on the page and on every scrolling panel. */
+:root { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 60%, transparent) transparent; }
+@supports selector(::-webkit-scrollbar) {
+  :root { scrollbar-width: auto; scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 45%, transparent); border: 3px solid transparent; background-clip: padding-box; border-radius: 99px; min-height: 48px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); background-clip: padding-box; border: 3px solid transparent; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+html { scroll-behavior: smooth; }
+/* Where Lenis drives the scrolling, the browser must not smooth it a second time. */
+html.lenis { scroll-behavior: auto; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--text); background: var(--bg);
+  font: 14px/1.55 'Manrope Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+/* Halos painted once and never animated, so that the blurred panels stay cheap. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46vmax 40vmax at 8% 6%, var(--halo-coral), transparent 68%),
+    radial-gradient(52vmax 46vmax at 94% 14%, var(--halo-blue), transparent 68%),
+    radial-gradient(50vmax 42vmax at 62% 104%, var(--halo-mint), transparent 68%),
+    radial-gradient(30vmax 30vmax at 22% 86%, var(--halo-violet), transparent 70%),
+    var(--bg);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--sheen);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--glass-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme='dark'] { --glass: var(--solid); --glass-strong: var(--solid); --blur: none; }
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+input[type='search'], select { width: 100%; padding: 9px 13px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
+input[type='checkbox'] { cursor: pointer; accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Only when the visitor turned animations off with the button of the site (lib/motion.ts). */
+:root[data-motion='off'], :root[data-motion='off'] *, :root[data-motion='off'] *::before, :root[data-motion='off'] *::after {
+  transition: none !important; animation: none !important; scroll-behavior: auto !important;
+}
+
+/* The mark (components/Logo.tsx). */
+.wordmark { display: inline-flex; align-items: baseline; letter-spacing: -0.035em; }
+.wordmark .mark { margin: 0 -0.2em 0 -0.22em; vertical-align: baseline; translate: 0 0.14em; align-self: baseline; }
+.mark { flex: none; overflow: visible; }
+.mark-bar { fill: var(--text); }
+.mark-accent { fill: var(--coral); }
+.mark-opening .mark-bar, .mark-opening .mark-accent { animation: mark-in 0.7s var(--ease) both; }
+.mark-opening .mark-bar:nth-child(1) { animation-delay: 0.2s; }
+.mark-opening .mark-bar:nth-child(2) { animation-delay: 0.25s; }
+.mark-opening .mark-bar:nth-child(3) { animation-delay: 0.4s; }
+.mark-opening .mark-bar:nth-child(4) { animation-delay: 0.55s; }
+.mark-opening .mark-accent { animation-name: mark-drop; animation-delay: 0.85s; }
+@keyframes mark-in { from { transform: translateX(-12px); opacity: 0; } }
+@keyframes mark-drop { from { transform: translateY(-8px); opacity: 0; } }
+
+option { background: var(--solid); color: var(--text); }
+.theme-toggle { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun, :root[data-theme='dark'] .theme-toggle .moon { display: none; }
+:root[data-theme='dark'] .theme-toggle .sun { display: block; }

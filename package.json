@@ -1,0 +1,29 @@
+{
+  "name": "pc-builder",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",
+    "db:generate": "drizzle-kit generate --config=packages/db/drizzle.config.ts",
+    "check": "npm run typecheck && npm test",
+    "catalogue:import": "tsx packages/connectors/src/import-buildcores.ts",
+    "benchmarks:import": "tsx packages/connectors/src/import-benchmarks.ts",
+    "dev": "npm run dev -w @pcb/web",
+    "build": "npm run build -w @pcb/web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

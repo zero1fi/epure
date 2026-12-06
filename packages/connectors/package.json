@@ -1,0 +1,8 @@
+{
+  "name": "@pcb/connectors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./readings": "./src/readings.ts", "./benchmarks": "./src/benchmarks.ts" },
+  "dependencies": { "@pcb/db": "*", "@pcb/domain": "*", "zod": "^4.6.7" }
+}
