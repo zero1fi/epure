@@ -1,0 +1,8 @@
+Ces fichiers sont une conversion du catalogue BuildCores OpenDB
+(https://github.com/buildcores/buildcores-open-db), licence CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), avec des valeurs complétées
+d'après les pages des fabricants. Usage non commercial uniquement, attribution
+obligatoire, partage dans les mêmes conditions. Les données ont été converties et filtrées,
+non vérifiées une à une.
+
+benchmarks.json : Open GPU Benchmarks (https://opengpubenchmarks.com), licence CC BY 4.0.

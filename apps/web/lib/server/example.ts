@@ -30,8 +30,8 @@ export interface Example {
   counts: { clear: number; attention: number; incompatible: number; unverified: number };
 }
 
-/** `undefined` when the catalogue has not been imported: the page then shows no figure. */
-export async function exampleBuild(): Promise<Example | undefined> {
+/** `undefined` when the catalogue has not been imported: the page then shows no figure. Run by the data export. */
+export async function computeExample(): Promise<Example | undefined> {
   try {
     const { products, byRef } = await getCatalogue();
     const chosen = refs.flatMap((ref) => byRef(ref) ?? []);

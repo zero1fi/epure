@@ -1,8 +1,8 @@
 'use client';
 
 /** Shows a received configuration (link or file) and opens it only on request. */
-import type { Product } from '@pcb/domain';
 import { useEffect, useRef, useState } from 'react';
+import { CATALOGUE_UNAVAILABLE, findProducts } from '../lib/client/data';
 import { fromPortable, type Portable, type Restored } from '../lib/portable';
 import { useBuilder } from '../lib/store';
 import styles from './configurator.module.css';
@@ -23,20 +23,14 @@ export function ReceiveDialog({ incoming, onClose }: { incoming: Portable | 'inv
     setError(undefined);
     if (incoming === 'invalid') return setError('Ce lien de partage est illisible ou incomplet.');
     const controller = new AbortController();
-    void fetch('/api/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refs: incoming.parts.map((p) => p.ref) }),
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.error);
-        const found = new Map((body.products as Product[]).map((p) => [p.ref, p]));
+    void findProducts({ refs: incoming.parts.map((p) => p.ref) })
+      .then((products) => {
+        if (controller.signal.aborted) return;
+        const found = new Map(products.map((p) => [p.ref, p]));
         setRestored(fromPortable(incoming, (ref) => found.get(ref)));
       })
       .catch(() => {
-        if (!controller.signal.aborted) setError('Catalogue indisponible, réessayez en rechargeant la page.');
+        if (!controller.signal.aborted) setError(CATALOGUE_UNAVAILABLE);
       });
     return () => controller.abort();
   }, [incoming]);

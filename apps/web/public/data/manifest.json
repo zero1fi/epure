@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-06T14:38:06.026Z",
+  "counts": {
+    "cpu": 771,
+    "motherboard": 3487,
+    "gpu": 3742,
+    "ram": 4629,
+    "case": 3752,
+    "cooler": 2408,
+    "psu": 3241,
+    "storage": 3281,
+    "fan": 3211
+  },
+  "benchmarks": true
+}

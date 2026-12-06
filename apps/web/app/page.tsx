@@ -1,9 +1,7 @@
 import { Landing } from '../components/landing/Landing';
-import { exampleBuild } from '../lib/server/example';
+import { readExample } from '../lib/example-data';
 
-// The figures and the example come from the local catalogue, which does not exist at build time.
-export const dynamic = 'force-dynamic';
-
-export default async function Page() {
-  return <Landing example={await exampleBuild()} />;
+// The figures and the example come from the static export of the catalogue (`npm run data:export`).
+export default function Page() {
+  return <Landing example={readExample()} />;
 }

@@ -7,7 +7,7 @@ import type { Build, Product } from '@pcb/domain';
 import { useEffect, useRef, useState } from 'react';
 import { categoryLabels, verdictText } from '../lib/labels';
 import { formatDay, formatEuros, quantities, total } from '../lib/prices';
-import type { GpuResults } from '../lib/server/benchmarks';
+import { gpuResults, type GpuResults } from '../lib/client/data';
 import { useBuilder } from '../lib/store';
 import { PriceField } from './PriceField';
 import styles from './bilan.module.css';
@@ -92,14 +92,8 @@ function Performance({ gpu, cpu }: { gpu: Build['gpu']; cpu: string | undefined 
     const controller = new AbortController();
     setData(undefined);
     setFailed(false);
-    fetch('/api/benchmarks', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ gpu: id }), signal: controller.signal,
-    })
-      .then(async (r) => {
-        if (!r.ok) throw new Error();
-        setData(await r.json());
-      })
+    gpuResults(gpu)
+      .then((result) => { if (!controller.signal.aborted) setData(result); })
       .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [id]);

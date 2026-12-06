@@ -157,3 +157,13 @@ La géométrie est dans `packages/scene` (testée), le rendu dans `apps/web/comp
 - LGA1151 : les deux générations incompatibles partagent le même nom de socket ; seul le contrôle BIOS (non vérifié) les distingue.
 
 Un verdict « compatible » porte uniquement sur les contrôles exécutés ; l'interface le dit et liste ces limites.
+
+## Hébergement (GitHub Pages)
+
+Le site est exporté en fichiers statiques : il n'y a pas de serveur. Le catalogue est écrit en JSON par famille dans `apps/web/public/data` (`npm run data:export`, à partir de l'import local), puis lu par le navigateur, qui fait le filtrage et les vérifications de compatibilité avec le même code qu'avant.
+
+- Mettre à jour le catalogue : `npm run catalogue:import`, `npm run data:export -w @pcb/web`, puis commit des fichiers de `apps/web/public/data`.
+- Publication : le workflow `.github/workflows/pages.yml` construit et publie à chaque envoi sur `main`. Dans les réglages du dépôt, *Pages* doit être sur la source *GitHub Actions*.
+- Sous une page de projet, le site vit sous `/<nom du dépôt>/` : la variable `NEXT_PUBLIC_BASE_PATH` règle ce préfixe (le workflow la renseigne).
+- Les données publiées gardent leur licence : voir `apps/web/public/data/LICENCE.txt` (CC BY-NC-SA 4.0 pour le catalogue, CC BY 4.0 pour les mesures). Usage non commercial.
+- Les identifiants de produits du site publié sont les références de la source : une configuration enregistrée dans un navigateur reste valable après une nouvelle exportation.

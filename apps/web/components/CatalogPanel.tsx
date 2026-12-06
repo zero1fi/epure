@@ -4,6 +4,7 @@ import { READING_SOURCE } from '@pcb/connectors/readings';
 import type { Category } from '@pcb/domain';
 import { useEffect, useState } from 'react';
 import type { CandidatePage } from '../lib/candidates';
+import { candidates, CATALOGUE_UNAVAILABLE } from '../lib/client/data';
 import { categoryLabels, summarize } from '../lib/labels';
 import { MAX_COMPARED, useCompare } from '../lib/compare-store';
 import { useBuilder } from '../lib/store';
@@ -37,20 +38,14 @@ export function CatalogPanel({ category }: { category: Category }) {
     // Short delay so that typing does not send one request per keystroke.
     const timer = setTimeout(async () => {
       try {
-        const response = await fetch('/api/candidates', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ category, selection, search, brand: brand || undefined, includeIncompatible, limit }),
-          signal: controller.signal,
-        });
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.error);
+        const body = await candidates({ category, selection, search, brand: brand || undefined, includeIncompatible, limit });
+        if (controller.signal.aborted) return;
         setPage(body);
         setError(undefined);
         setLoading(false);
       } catch (cause) {
         if (controller.signal.aborted) return;
-        setError(cause instanceof Error ? cause.message : 'Catalogue indisponible.');
+        setError(CATALOGUE_UNAVAILABLE);
         setLoading(false);
       }
     }, 180);

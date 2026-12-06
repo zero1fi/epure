@@ -4,6 +4,7 @@ import { checkBuild } from '@pcb/compat';
 import type { Category } from '@pcb/domain';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { findProducts } from '../lib/client/data';
 import { categoryLabels, categoryOrder, verdictText } from '../lib/labels';
 import { decodeShare, SHARE_KEY, type Portable } from '../lib/portable';
 import { selectionIds, toBuild } from '../lib/selection';
@@ -66,14 +67,9 @@ export function Configurator() {
   const missing = selectionIds(selection).filter((id) => !products[id]).join(',');
   useEffect(() => {
     if (!missing) return;
-    void fetch('/api/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ids: missing.split(',') }),
-    })
-      .then((r) => (r.ok ? r.json() : { products: [] }))
-      .then((body) => remember(body.products))
-      // Server unreachable: the catalogue panel reports it, and a reload retries.
+    void findProducts({ ids: missing.split(',') })
+      .then((found) => remember(found))
+      // Files unreachable: the catalogue panel reports it, and a reload retries.
       .catch(() => {});
   }, [missing, remember]);
 
