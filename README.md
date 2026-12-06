@@ -167,3 +167,11 @@ Le site est exporté en fichiers statiques : il n'y a pas de serveur. Le catalog
 - Sous une page de projet, le site vit sous `/<nom du dépôt>/` : la variable `NEXT_PUBLIC_BASE_PATH` règle ce préfixe (le workflow la renseigne).
 - Les données publiées gardent leur licence : voir `apps/web/public/data/LICENCE.txt` (CC BY-NC-SA 4.0 pour le catalogue, CC BY 4.0 pour les mesures). Usage non commercial.
 - Les identifiants de produits du site publié sont les références de la source : une configuration enregistrée dans un navigateur reste valable après une nouvelle exportation.
+
+## Licences
+
+- **Code, textes, logo et design :** [PolyForm Noncommercial 1.0.0](LICENSE), © 2026 zero1fi. Usage non commercial uniquement.
+- **Catalogue :** BuildCores OpenDB, CC BY-NC-SA 4.0, converti et filtré, redistribué sous la même licence.
+- **Mesures en jeu :** Open GPU Benchmarks, CC BY 4.0.
+- **Polices et logiciels :** SIL OFL 1.1, MIT, Apache-2.0 : voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Le site publie une page « Mentions légales et licences » (`/mentions-legales/`) liée en bas de la page d'accueil et du configurateur.

@@ -91,7 +91,11 @@
 .figure { display: block; margin-bottom: 10px; font: 800 clamp(48px, 7vw, 86px)/1 var(--display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 
 .final { width: var(--wrap); margin: 120px auto 0; padding: 70px 24px; display: grid; justify-items: center; gap: 28px; text-align: center; }
-.footer { width: var(--wrap); margin: 0 auto; padding: 36px 0 40px; text-align: center; font-size: 12px; color: var(--muted); }
+.footer { width: var(--wrap); margin: 0 auto; padding: 36px 0 44px; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--muted); display: grid; gap: 8px; }
+.footer p { margin: 0; }
+.footer a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.footer a:hover { color: var(--text); }
+.footer nav { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 6px; font-weight: 650; }
 
 /* Hidden only once the script has marked them: without it, everything is visible. */
 .page [data-reveal] { transition: opacity 0.8s var(--ease) var(--d, 0ms), transform 0.8s var(--ease) var(--d, 0ms), translate 0.3s var(--ease); }

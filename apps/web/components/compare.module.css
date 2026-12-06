@@ -45,3 +45,10 @@
 .toggle.toggle.toggle.toggle:hover { color: var(--text); border-color: var(--text); }
 .toggle.toggle.toggle.toggle[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .toggle.toggle.toggle.toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .dialog { padding: 16px; }
+  .dialog h2 { font-size: 22px; }
+  .dialog table { min-width: calc(108px + var(--columns) * 160px); }
+  .dialog tbody th { width: 108px; padding-right: 8px; font-size: 12px; position: sticky; left: 0; background: var(--pop); z-index: 1; }
+}

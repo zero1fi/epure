@@ -97,7 +97,8 @@ export function Configurator() {
         </div>
         <p>Données <a href="https://github.com/buildcores/buildcores-open-db" target="_blank" rel="noreferrer">BuildCores OpenDB</a>,{' '}
           <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>,
-          converties et filtrées. Non vérifiées une à une. Projet non commercial.</p>
+          converties et filtrées. Non vérifiées une à une. Projet non commercial.{' '}
+          <Link href="/mentions-legales">Mentions légales et licences</Link>.</p>
         <button type="button" className={styles.finish} onClick={() => setBilan(true)} disabled={!filled}>Bilan</button>
         <ThemeToggle />
       </header>

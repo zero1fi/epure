@@ -285,9 +285,21 @@ export function Landing({ example }: { example: Example | undefined }) {
       </main>
 
       <footer className={styles.footer}>
-        Données <a href="https://github.com/buildcores/buildcores-open-db" target="_blank" rel="noreferrer">BuildCores OpenDB</a>,{' '}
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>,
-        converties et filtrées. Projet non commercial.
+        <p>
+          Données <a href="https://github.com/buildcores/buildcores-open-db" target="_blank" rel="noreferrer">BuildCores OpenDB</a>{' '}
+          (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>), converties et filtrées.
+          Mesures <a href="https://opengpubenchmarks.com" target="_blank" rel="noreferrer">Open GPU Benchmarks</a>{' '}
+          (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noreferrer">CC BY 4.0</a>).
+          Les marques citées appartiennent à leurs propriétaires.
+        </p>
+        <p>
+          Projet personnel non commercial, code sous <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noreferrer">PolyForm Noncommercial 1.0.0</a>.
+          Aucun cookie, aucun traceur.
+        </p>
+        <nav aria-label="Informations légales">
+          <Link href="/mentions-legales">Mentions légales et licences</Link>
+          <a href="https://github.com/zero1fi/epure" target="_blank" rel="noreferrer">Code source</a>
+        </nav>
       </footer>
     </div>
   );
