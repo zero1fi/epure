@@ -132,8 +132,8 @@ export function Landing({ example }: { example: Example | undefined }) {
       <header ref={nav} className={styles.nav}>
         <Link href="/" className={styles.logo}><Wordmark /></Link>
         <nav aria-label="Sections">
-          {menu.map(([id, label], i) => (
-            <a key={id} href={`#${id}`} data-section={id}><i>{String(i + 1).padStart(2, '0')}</i>{label}</a>
+          {menu.map(([id, label]) => (
+            <a key={id} href={`#${id}`} data-section={id}>{label}</a>
           ))}
         </nav>
         <div className={styles.navEnd}>

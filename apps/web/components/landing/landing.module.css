@@ -1,27 +1,21 @@
 .page { --wrap: min(1180px, 100% - 32px); }
 
-/* The bar: a strip of the board, with its trace and its via, not a floating pill. */
+/* The bar: a floating pill of the same glass as the rest of the site. */
 .nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 20; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  padding: 0 max(16px, calc((100% - 1180px) / 2));
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid var(--line-strong);
+  position: fixed; top: 14px; left: 50%; translate: -50% 0; z-index: 20; width: min(1120px, calc(100% - 24px)); height: 58px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 9px 0 22px;
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 999px; box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
 }
-.nav::before { content: ''; position: absolute; left: max(16px, calc((100% - 1180px) / 2)); bottom: -4px; width: 7px; height: 7px; border: 1px solid var(--accent); background: var(--bg); }
-.nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, var(--accent), var(--coral) 55%, transparent 90%); opacity: 0.55; }
-.navEnd { display: flex; align-items: center; gap: 10px; }
-.nav nav { display: flex; gap: 2px; font: 500 11.5px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
-.nav nav a { position: relative; display: flex; gap: 8px; padding: 12px 13px; text-decoration: none; color: var(--muted); transition: color 0.25s; }
-.nav nav a i { font-style: normal; color: var(--accent); opacity: 0.7; }
-.nav nav a::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: 5px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
-.nav nav a:hover, .nav nav a[data-active] { color: var(--text); }
-.nav nav a:hover::after, .nav nav a[data-active]::after { transform: scaleX(1); }
+.navEnd { display: flex; align-items: center; gap: 8px; }
+.nav nav { display: flex; gap: 2px; font-size: 14px; font-weight: 650; line-height: 1; }
+.nav nav a { padding: 10px 15px; border-radius: 999px; text-decoration: none; color: var(--muted); transition: color 0.25s, background-color 0.25s; }
+.nav nav a:hover { color: var(--text); }
+.nav nav a[data-active] { color: var(--text); background: var(--glass-strong); box-shadow: 0 1px 0 var(--glass-edge) inset, 0 1px 6px rgba(20, 24, 60, 0.08); }
 .logo { display: inline-flex; align-items: center; font: 800 25px/1 var(--display); text-decoration: none; letter-spacing: -0.03em; white-space: nowrap; }
 .cta {
-  display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; background: var(--text); color: var(--on-text);
-  font: 600 11.5px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--text); color: var(--on-text);
+  font-size: 14px; font-weight: 750; line-height: 1; text-decoration: none; white-space: nowrap;
   transition: background-color 0.25s, translate 0.25s var(--ease);
 }
 .cta:hover { background: var(--accent); translate: 0 -1px; }
@@ -105,7 +99,7 @@
 
 /* Entrance of the page, once the opening curtain lifts. */
 .nav { animation: drop 0.8s var(--ease) 150ms backwards; transition: background-color 0.3s; }
-.nav[data-scrolled] { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+.nav[data-scrolled] { background: var(--glass-strong); }
 .hero h1 > * { display: inline-block; animation: lift 0.9s var(--ease) backwards; animation-delay: calc(150ms + 60ms); }
 .hero h1 > em { animation-delay: calc(150ms + 170ms); }
 .hero h1 > em + span { animation-delay: calc(150ms + 280ms); }
